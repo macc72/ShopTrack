@@ -1,4 +1,8 @@
-import { onAuthStateChanged, signInWithPopup, signOut as firebaseSignOut } from 'firebase/auth';
+import {
+  onAuthStateChanged,
+  signInWithRedirect,
+  signOut as firebaseSignOut
+} from 'firebase/auth';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { apiRequest, setAuthToken, setTokenProvider } from '../lib/apiClient';
 import { auth, googleAuthProvider } from '../lib/firebase';
