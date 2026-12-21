@@ -106,25 +106,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [cacheUserProfile]);
 
   const signInWithGoogle = async () => {
-    setError(null);
-    setLoading(true);
-    try {
-      const cred = await signInWithPopup(auth, googleAuthProvider);
-      const idToken = await cred.user.getIdToken();
-      setAuthToken(idToken);
-      const res = await apiRequest<{ user: AuthUser }>('/api/auth/session', { method: 'POST' });
-      setUser(res.user);
-      setIsOfflineSession(false);
-      await cacheUserProfile(res.user);
-    } catch (err: any) {
-      setError(err?.message || 'Google sign-in failed.');
-      setAuthToken(null);
-      setUser(null);
-    } finally {
-      setLoading(false);
-    }
-  };
+  setError(null);
+  setLoading(true);
 
+  try {
+    await signInWithRedirect(auth, googleAuthProvider);
+  } catch (err: any) {
+    setError(err?.message || 'Google sign-in failed.');
+    setLoading(false);
+  }
+};
   const signInAsSeller = async (username: string, password: string) => {
     setError(null);
     setLoading(true);
