@@ -1,0 +1,1196 @@
+# Product Requirements Document (PRD)
+## Multi-Shop Inventory & Sales Management System
+
+**Project name:** ShopTrack  
+**Document version:** 1.0  
+**Product type:** Multi-shop inventory and daily sales management web application  
+**Primary users:** Small business owner / manager and shop sellers  
+**Initial deployment:** Three shops  
+**Target platforms:** Android phones, tablets, laptops and desktop computers
+
+---
+
+## 1. Product Overview
+
+ShopTrack is a web-based inventory and sales management system that allows a business owner to monitor and manage multiple retail shops from a central dashboard.
+
+The system will replace manual sales recording with a simple digital workflow. Sellers will record quantities sold throughout the day, review automatically calculated totals, and submit a daily sales report when closing the shop.
+
+The manager will be able to:
+
+- Monitor sales across all shops.
+- View daily, weekly and monthly reports.
+- Manage product information, prices and stock.
+- Monitor remaining inventory.
+- Calculate revenue, cost of goods sold and gross profit.
+- Receive low-stock alerts.
+- Review submitted sales reports.
+- Manage shop employees and their permissions.
+
+The application must support offline sales entry and synchronize data when internet connectivity is restored.
+
+### 1.1 Business problem
+
+The business currently relies on a manual system where sellers record sales in spreadsheet-like cells or written records.
+
+This creates several problems:
+
+- The manager cannot easily monitor sales remotely.
+- Sales records may be incomplete or inconsistent.
+- Inventory quantities are difficult to track accurately.
+- Profit calculations require manual work.
+- Product prices may differ between shops unintentionally.
+- Submitted daily records may be changed after the manager has reviewed them.
+- Poor internet connectivity may interrupt shop operations.
+
+### 1.2 Product goal
+
+Provide a simple and reliable system that allows the manager to understand the financial and inventory position of all shops without physically visiting them.
+
+The seller interface should require minimal training.
+
+---
+
+## 2. Product Scope
+
+### 2.1 MVP features
+
+The first version must include:
+
+1. Manager authentication.
+2. Seller authentication.
+3. Shop creation and management.
+4. Product creation and management.
+5. Shop-specific inventory.
+6. Simple daily sales entry.
+7. Automatic sales calculations.
+8. Daily sales closing and submission.
+9. Immutable submitted reports.
+10. Offline sales recording.
+11. Automatic synchronization.
+12. Manager dashboard.
+13. Daily and weekly reports.
+14. Revenue and gross profit calculations.
+15. Stock adjustments.
+16. Low-stock notifications.
+17. Audit history.
+
+### 2.2 Future features
+
+The following features may be introduced after the MVP:
+
+- Barcode scanning.
+- Supplier management.
+- Purchase orders.
+- Customer management.
+- Product returns and refunds.
+- Stock transfers between shops.
+- Cash drawer reconciliation.
+- Receipt printing.
+- Advanced employee performance reports.
+- SMS or WhatsApp notifications.
+- Tax and eTIMS integration, subject to applicable requirements.
+- Multi-business support.
+
+---
+
+## 3. User Roles and Permissions
+
+The application will have two primary user roles.
+
+### 3.1 Manager
+
+The manager has full administrative access.
+
+Permissions:
+
+- Create, edit and deactivate shops.
+- Create, edit and deactivate products.
+- Assign products to shops.
+- Set selling prices.
+- Set purchase costs.
+- Set opening stock.
+- Adjust stock quantities.
+- View all sales reports.
+- View profits and revenue.
+- View inventory levels.
+- View synchronization status.
+- Review audit logs.
+- Create and manage seller accounts.
+- Correct submitted reports through an authorized correction process.
+
+The manager must be able to access the dashboard remotely.
+
+### 3.2 Seller
+
+The seller is assigned to one or more specific shops.
+
+Permissions:
+
+- Log in to the seller interface.
+- View products available in their assigned shop.
+- Enter quantities sold.
+- View automatically calculated sales totals.
+- Save a daily sales draft.
+- Submit the daily sales report.
+- View previously submitted reports in read-only mode.
+- View basic stock availability, when available.
+
+Sellers must not be able to:
+
+- Change product selling prices.
+- Change product purchase costs.
+- Create or delete products.
+- Adjust stock independently.
+- View business-wide profits.
+- View other shops' reports.
+- Edit submitted reports.
+- Delete submitted reports.
+
+---
+
+## 4. Application Structure
+
+The application will contain two main interfaces.
+
+### 4.1 Seller interface
+
+The seller interface must prioritize simplicity and speed.
+
+The primary screen should resemble a spreadsheet or simple sales form.
+
+Suggested layout:
+
+| Product | Selling price | Quantity sold | Total |
+|---|---:|---:|---:|
+| Dog food 2kg | KSh 500 | 3 | KSh 1,500 |
+| Maize flour 2kg | KSh 180 | 5 | KSh 900 |
+| Sugar 1kg | KSh 160 | 2 | KSh 320 |
+
+The seller only enters the quantity sold.
+
+The system calculates:
+
+**Line total = Selling price × Quantity sold**
+
+The seller should not need to enter prices or calculate totals manually.
+
+The interface should include:
+
+- Shop name.
+- Seller name.
+- Current business date.
+- Product search.
+- Product list.
+- Quantity input fields.
+- Automatically calculated line totals.
+- Daily total revenue.
+- Save draft button.
+- Close and submit day button.
+- Synchronization status indicator.
+
+### 4.2 Manager interface
+
+The manager interface will contain the following sections:
+
+- Dashboard.
+- Shops.
+- Products.
+- Inventory.
+- Sales reports.
+- Daily closing reports.
+- Stock adjustments.
+- Employees.
+- Notifications.
+- Settings.
+
+The manager should be able to navigate between shops using a shop selector.
+
+The dashboard should support:
+
+- All shops combined.
+- Individual shop view.
+- Date range filtering.
+
+---
+
+## 5. Product Management
+
+The manager must be able to create and configure products before they become available for sale.
+
+### 5.1 Product information
+
+Each product should contain:
+
+- Product name.
+- Unique product ID.
+- SKU or product code.
+- Category.
+- Description, optional.
+- Unit of measurement.
+- Default purchase cost.
+- Default selling price.
+- Low-stock threshold.
+- Barcode, optional.
+- Product image, optional.
+- Active or inactive status.
+
+Examples of units:
+
+- Piece.
+- Kilogram.
+- Gram.
+- Litre.
+- Packet.
+- Bag.
+- Box.
+
+The manager must be able to create categories such as:
+
+- Dog food.
+- Grains.
+- Groceries.
+- Household products.
+- Kiosk items.
+
+### 5.2 Shop-specific product configuration
+
+A product may be available in multiple shops.
+
+Each shop must have its own inventory record for that product.
+
+Shop-specific fields:
+
+- Selling price.
+- Purchase cost, if different.
+- Opening stock.
+- Current stock.
+- Low-stock threshold.
+- Product availability.
+
+Example:
+
+A 2kg bag of dog food may have:
+
+- Selling price at Shop A: KSh 500.
+- Selling price at Shop B: KSh 520.
+- Stock at Shop A: 40 bags.
+- Stock at Shop B: 25 bags.
+
+The manager must be able to configure these values independently.
+
+### 5.3 Product price changes
+
+The manager can change a product's selling price at any time.
+
+Price changes must:
+
+- Update the seller interface after synchronization.
+- Apply to future sales.
+- Not alter previously submitted sales reports.
+- Be recorded in the audit log.
+- Include the previous price, new price, effective time and manager responsible.
+
+A seller's daily sales report must preserve the selling price that was active when the sale was recorded.
+
+### 5.4 Product deactivation
+
+Products should not be permanently deleted once they have been used in sales.
+
+Instead, the manager can deactivate a product.
+
+Deactivated products:
+
+- Cannot be added to new sales.
+- Remain visible in historical reports.
+- Retain their inventory and transaction history.
+
+---
+
+## 6. Inventory Management
+
+Inventory must be tracked separately for each shop.
+
+### 6.1 Stock calculation
+
+The system must maintain a stock balance for each product at each shop.
+
+Stock balance is calculated using inventory movements:
+
+**Closing stock = Opening stock + Stock received + Stock adjustments in - Quantity sold - Stock adjustments out**
+
+The system should not allow sellers to directly edit stock balances.
+
+All stock changes must be recorded as inventory movements.
+
+### 6.2 Stock adjustments
+
+The manager must be able to increase or decrease stock.
+
+Every adjustment must contain:
+
+- Shop.
+- Product.
+- Quantity changed.
+- Adjustment type.
+- Reason.
+- Date and time.
+- User responsible.
+
+Adjustment reasons may include:
+
+- New stock received.
+- Damaged goods.
+- Expired goods.
+- Lost stock.
+- Stock correction.
+- Opening inventory.
+
+Stock adjustments must be included in the inventory history.
+
+### 6.3 Low-stock alerts
+
+The manager can configure a low-stock threshold for each product at each shop.
+
+When stock reaches or falls below the threshold, the system should:
+
+- Mark the product as low stock.
+- Display it in the manager dashboard.
+- Generate a notification.
+
+The dashboard should distinguish:
+
+- In stock.
+- Low stock.
+- Out of stock.
+
+### 6.4 Inventory history
+
+The manager must be able to view the history of stock movements for any product.
+
+The history should show:
+
+- Date.
+- Shop.
+- Product.
+- Movement type.
+- Quantity.
+- Previous stock.
+- New stock.
+- User responsible.
+- Reference to the associated sale, report or adjustment.
+
+---
+
+## 7. Daily Sales Management
+
+This is the primary workflow for sellers.
+
+### 7.1 Starting the day
+
+When a seller logs in:
+
+1. The system identifies the seller.
+2. The system identifies their assigned shop.
+3. The current business date is displayed.
+4. The system loads the shop's available products.
+5. The seller opens or resumes the daily sales sheet.
+
+Only one active daily sales sheet should exist per shop per business date in the MVP.
+
+### 7.2 Recording sales
+
+The seller selects a product and enters the quantity sold.
+
+The system automatically calculates:
+
+- Selling price.
+- Line total.
+- Total quantity sold.
+- Daily revenue.
+
+The seller should be able to:
+
+- Search for a product.
+- Enter a quantity.
+- Correct a quantity before submission.
+- Save progress automatically.
+- Continue recording sales throughout the day.
+
+The quantity field should support decimal quantities for products sold by weight or volume.
+
+### 7.3 Daily sales calculations
+
+For each product:
+
+**Revenue = Quantity sold × Selling price**
+
+**Cost of goods sold = Quantity sold × Cost per unit**
+
+**Gross profit = Revenue - Cost of goods sold**
+
+The daily report must contain:
+
+- Product name.
+- SKU.
+- Quantity sold.
+- Selling price snapshot.
+- Cost price snapshot.
+- Total revenue.
+- Total cost.
+- Gross profit.
+
+The report must also contain:
+
+- Shop name.
+- Business date.
+- Seller name.
+- Submission time.
+- Total revenue.
+- Total cost of goods sold.
+- Total gross profit.
+- Total quantity sold.
+
+### 7.4 Saving a draft
+
+The seller may save a draft during the day.
+
+A draft:
+
+- Is editable.
+- Is stored locally.
+- Can be reopened.
+- Must survive a page refresh or device restart.
+- Must not be treated as a completed daily report.
+
+The system should automatically save changes after a short delay.
+
+### 7.5 Closing and submitting the day
+
+The seller selects **Close and Submit Day**.
+
+Before submission, the system must display a confirmation screen showing:
+
+- Total products sold.
+- Total quantities sold.
+- Total revenue.
+- Any stock warnings.
+- The business date.
+
+The seller confirms the submission.
+
+After successful local submission:
+
+- The daily report becomes read-only.
+- The seller cannot edit the report.
+- The report receives a unique ID.
+- The report is queued for synchronization.
+- The shop's daily sales sheet is marked as closed.
+
+If the internet is unavailable, the report must still be submitted locally and marked as **Pending Sync**.
+
+The seller must not be forced to remain connected to the internet to close the day.
+
+### 7.6 Submitted report protection
+
+Submitted reports must be immutable.
+
+The seller cannot:
+
+- Edit quantities.
+- Change prices.
+- Delete products from the report.
+- Delete the report.
+- Change the business date.
+
+If a correction is required, the manager must create an authorized correction or adjustment.
+
+The original report must remain preserved.
+
+---
+
+## 8. Sales Reports
+
+### 8.1 Daily reports
+
+The manager can view daily sales reports for each shop.
+
+The report should include:
+
+- Total sales.
+- Total quantity sold.
+- Total cost of goods sold.
+- Gross profit.
+- Number of products sold.
+- Best-selling products.
+- Low-stock products.
+- Seller responsible.
+- Submission status.
+
+### 8.2 Weekly reports
+
+The manager can view weekly summaries.
+
+Weekly reports should include:
+
+- Total revenue.
+- Total cost of goods sold.
+- Total gross profit.
+- Sales by shop.
+- Sales by product.
+- Average daily revenue.
+- Best-selling products.
+- Products with declining sales.
+
+The manager should be able to select a week or custom date range.
+
+### 8.3 Monthly reports
+
+Monthly reporting may be included in the MVP if implementation time permits.
+
+The system should support:
+
+- Monthly revenue.
+- Monthly gross profit.
+- Shop comparison.
+- Product performance.
+- Inventory valuation.
+
+### 8.4 Report export
+
+The manager should be able to export reports as:
+
+- CSV.
+- PDF.
+
+CSV is particularly useful for future analysis in Excel or Power BI.
+
+---
+
+## 9. Manager Dashboard
+
+The dashboard should provide a quick overview of the business.
+
+### 9.1 Key performance indicators
+
+The dashboard should display:
+
+- Total revenue today.
+- Total revenue this week.
+- Gross profit today.
+- Gross profit this week.
+- Total inventory value.
+- Total products in stock.
+- Low-stock products.
+- Out-of-stock products.
+- Reports awaiting synchronization.
+
+### 9.2 Shop comparison
+
+The manager should be able to compare all three shops.
+
+Example:
+
+| Shop | Revenue today | Gross profit | Low-stock items |
+|---|---:|---:|---:|
+| Dog Food Shop | KSh 12,000 | KSh 3,000 | 4 |
+| Grains & Groceries | KSh 18,500 | KSh 4,200 | 7 |
+| Kiosk | KSh 6,000 | KSh 1,800 | 2 |
+
+All values must be calculated from stored transactions and inventory records.
+
+### 9.3 Dashboard filters
+
+The dashboard should support:
+
+- Shop selection.
+- Date range.
+- Product category.
+- Product.
+- Seller.
+
+---
+
+## 10. Offline Functionality and Synchronization
+
+Offline functionality is a core requirement.
+
+### 10.1 Offline capabilities
+
+When internet connectivity is unavailable, the seller must still be able to:
+
+- Open the application.
+- Log in using a previously authenticated session.
+- View cached products.
+- Record quantities sold.
+- Save drafts.
+- Close and submit the day.
+- View previously submitted local reports.
+
+The application must clearly display when it is offline.
+
+### 10.2 Synchronization process
+
+When connectivity returns:
+
+1. The application detects the connection.
+2. Pending reports are uploaded.
+3. The server validates the report.
+4. The server records the report.
+5. The server confirms successful synchronization.
+6. The local report is marked as Synced.
+7. Updated product information is downloaded.
+
+The system must automatically retry failed synchronization attempts.
+
+### 10.3 Synchronization states
+
+Every report must have one of the following states:
+
+- Draft.
+- Submitted locally.
+- Pending Sync.
+- Synced.
+- Sync Failed.
+
+A report must never be marked as Synced before the server confirms that it has been stored.
+
+### 10.4 Duplicate prevention
+
+Each report must have a unique UUID generated on the seller's device.
+
+The server must use this ID to prevent duplicate submissions.
+
+If the same report is uploaded more than once, the server must recognize it and avoid creating duplicate sales or inventory movements.
+
+### 10.5 Conflict handling
+
+The MVP should use a simple conflict strategy:
+
+- Submitted reports are immutable.
+- The server is authoritative for product information.
+- Price changes apply to future sales only.
+- Offline sales retain their original price and cost snapshots.
+- The manager must be notified when a report contains a stock discrepancy.
+
+For the MVP, use one primary sales-entry device per shop to reduce conflicts between multiple offline devices.
+
+---
+
+## 11. Profit and Revenue Calculations
+
+The system must distinguish between revenue, gross profit and net profit.
+
+### 11.1 Revenue
+
+Revenue is the total value of products sold.
+
+Revenue = Sum of all sales line totals.
+
+### 11.2 Cost of goods sold
+
+Cost of goods sold represents the cost of inventory sold during the reporting period.
+
+COGS = Sum of quantity sold × cost per unit at the time of sale.
+
+### 11.3 Gross profit
+
+Gross profit = Revenue - COGS.
+
+The dashboard should label this metric **Gross Profit**, not simply Profit.
+
+### 11.4 Net profit
+
+Net profit is not included in the initial MVP.
+
+To calculate net profit accurately, the system would need additional information such as:
+
+- Rent.
+- Salaries.
+- Utilities.
+- Transport.
+- Other operating expenses.
+
+These may be introduced in a future expense-management module.
+
+### 11.5 Cost price changes
+
+If the manager changes a product's purchase cost, the change must not alter the cost used in previous sales.
+
+Each sale must preserve a cost snapshot.
+
+---
+
+## 12. Authentication and Security
+
+The application must protect business information.
+
+Requirements:
+
+- Secure login.
+- Password hashing.
+- Role-based access control.
+- Shop-based access restrictions.
+- Secure session management.
+- HTTPS in production.
+- Server-side validation.
+- Audit logging.
+- Database backups.
+
+Sellers must only access shops assigned to their account.
+
+The backend must enforce permissions independently of the frontend.
+
+Hiding a button is not sufficient security.
+
+---
+
+## 13. Audit Logging
+
+The system must record important changes.
+
+Audit events should include:
+
+- Product creation.
+- Product deactivation.
+- Selling price changes.
+- Purchase cost changes.
+- Stock adjustments.
+- Report corrections.
+- Seller account changes.
+- Shop configuration changes.
+
+Each audit record should contain:
+
+- User ID.
+- Action.
+- Entity affected.
+- Previous value.
+- New value.
+- Timestamp.
+- Shop, where applicable.
+
+Audit records must not be editable by sellers.
+
+---
+
+## 14. Technical Architecture
+
+### 14.1 Frontend
+
+Recommended:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- PWA support.
+- IndexedDB using Dexie.js.
+
+The frontend should provide:
+
+- Seller application.
+- Manager dashboard.
+- Offline data storage.
+- Local sales drafts.
+- Pending synchronization queue.
+
+### 14.2 Backend
+
+Recommended:
+
+- Python.
+- FastAPI.
+- SQLAlchemy.
+- Alembic.
+- PostgreSQL.
+
+The backend will handle:
+
+- Authentication.
+- Product management.
+- Shop management.
+- Inventory calculations.
+- Sales submission.
+- Report generation.
+- Synchronization.
+- Business logic validation.
+
+### 14.3 Database
+
+PostgreSQL will be the central source of truth.
+
+Suggested primary entities:
+
+1. Users.
+2. Shops.
+3. Products.
+4. Product categories.
+5. Shop products.
+6. Daily sales reports.
+7. Sales report lines.
+8. Inventory movements.
+9. Stock adjustments.
+10. Audit logs.
+
+### 14.4 Deployment
+
+The application should be deployed to a reliable hosting environment.
+
+The manager accesses the application through a browser.
+
+Sellers access the same application through their shop devices.
+
+The central PostgreSQL database must not be exposed directly to the frontend.
+
+All communication must go through the FastAPI backend.
+
+---
+
+## 15. Suggested Database Structure
+
+### users
+
+- id
+- full_name
+- username
+- password_hash
+- role
+- is_active
+- created_at
+
+### shops
+
+- id
+- name
+- location
+- is_active
+- created_at
+
+### user_shops
+
+- id
+- user_id
+- shop_id
+
+### categories
+
+- id
+- name
+- description
+
+### products
+
+- id
+- name
+- sku
+- category_id
+- unit_of_measure
+- description
+- barcode
+- is_active
+- created_at
+
+### shop_products
+
+- id
+- shop_id
+- product_id
+- selling_price
+- purchase_cost
+- current_stock
+- low_stock_threshold
+- is_available
+
+### daily_sales_reports
+
+- id
+- shop_id
+- seller_id
+- business_date
+- status
+- total_revenue
+- total_cogs
+- total_gross_profit
+- submitted_at
+- synced_at
+- created_at
+
+### sales_report_lines
+
+- id
+- report_id
+- product_id
+- product_name_snapshot
+- sku_snapshot
+- quantity_sold
+- selling_price_snapshot
+- cost_price_snapshot
+- line_revenue
+- line_cogs
+- line_gross_profit
+
+### inventory_movements
+
+- id
+- shop_id
+- product_id
+- movement_type
+- quantity_change
+- reference_type
+- reference_id
+- user_id
+- created_at
+
+### audit_logs
+
+- id
+- user_id
+- action
+- entity_type
+- entity_id
+- previous_value
+- new_value
+- created_at
+
+Important: current stock should be derived from inventory movements or maintained as a transactionally updated balance. The system must prevent the balance and movement history from becoming inconsistent.
+
+---
+
+## 16. User Interface Requirements
+
+### Seller interface
+
+The seller interface must:
+
+- Be mobile-friendly.
+- Use large quantity input fields.
+- Minimize unnecessary navigation.
+- Avoid exposing sensitive financial information.
+- Support keyboard navigation.
+- Display clear confirmation messages.
+- Display offline and sync status.
+- Prevent accidental submission.
+
+### Manager interface
+
+The manager interface must:
+
+- Be optimized for desktop and tablet.
+- Use charts and summary cards where useful.
+- Provide searchable product tables.
+- Support sorting and filtering.
+- Show clear stock warnings.
+- Display report synchronization status.
+- Allow export of reports.
+
+---
+
+## 17. Acceptance Criteria
+
+The MVP will be considered functional when the following conditions are met.
+
+### Product management
+
+- The manager can create a product.
+- The manager can assign it to a shop.
+- The manager can set selling price and purchase cost.
+- The seller sees the updated product after synchronization.
+- Price changes do not alter historical reports.
+
+### Sales recording
+
+- The seller can enter a product quantity.
+- The system calculates the line total.
+- The system calculates daily revenue.
+- The seller can save a draft.
+- The seller can submit the daily report.
+- Submitted reports become read-only.
+
+### Inventory
+
+- Sales reduce inventory.
+- Stock adjustments update inventory.
+- Low-stock products are identified.
+- Inventory movements are recorded.
+- The manager can view stock for each shop.
+
+### Reporting
+
+- The manager can view daily reports.
+- The manager can view weekly reports.
+- The manager can compare shops.
+- Revenue and gross profit are calculated correctly.
+- Reports can be exported.
+
+### Offline functionality
+
+- The seller can record sales without internet.
+- The seller can close the day offline.
+- The report is stored locally.
+- The report synchronizes when internet returns.
+- Repeated synchronization does not duplicate sales.
+
+### Security
+
+- Sellers cannot change prices.
+- Sellers cannot view other shops.
+- Sellers cannot edit submitted reports.
+- The backend enforces role permissions.
+
+---
+
+## 18. Development Roadmap
+
+Build the application incrementally rather than generating the entire system in one pass.
+
+### Phase 1: Foundation
+
+- Initialize frontend and backend.
+- Configure PostgreSQL.
+- Set up database migrations.
+- Implement authentication.
+- Implement shops and user roles.
+
+### Phase 2: Product management
+
+- Product CRUD.
+- Categories.
+- Shop-specific product settings.
+- Selling prices.
+- Purchase costs.
+- Opening stock.
+
+### Phase 3: Seller sales interface
+
+- Product list.
+- Quantity entry.
+- Automatic calculations.
+- Daily sales draft.
+- Daily report submission.
+- Read-only submitted reports.
+
+### Phase 4: Inventory
+
+- Inventory movements.
+- Stock adjustments.
+- Stock balance updates.
+- Low-stock alerts.
+
+### Phase 5: Manager dashboard
+
+- Revenue cards.
+- Gross profit cards.
+- Shop comparison.
+- Daily reports.
+- Weekly reports.
+- Report export.
+
+### Phase 6: Offline functionality
+
+- PWA installation.
+- Service worker.
+- IndexedDB.
+- Offline sales entry.
+- Synchronization queue.
+- Duplicate prevention.
+- Sync status.
+
+### Phase 7: Testing and deployment
+
+- Test calculations.
+- Test role permissions.
+- Test report immutability.
+- Test offline behavior.
+- Test synchronization failures.
+- Deploy backend and frontend.
+- Configure backups.
+
+---
+
+## 19. Important Business Rules
+
+1. Every shop has its own stock balance.
+2. Every product has a unique product ID.
+3. A product may have different prices at different shops.
+4. Sellers cannot change product prices.
+5. Sales reports become immutable after submission.
+6. Every sale must preserve its selling price and cost snapshots.
+7. Inventory changes must be recorded as movements.
+8. Reports must have unique IDs.
+9. Synchronization must be idempotent.
+10. The manager's central database is authoritative.
+11. Offline reports must remain available until synchronization is confirmed.
+12. Historical reports must remain accessible even when products are deactivated.
+
+---
+
+## 20. Open Decisions Before Implementation
+
+The following decisions should be confirmed before the application is built.
+
+### A. Sales recording method
+
+Should sellers record:
+
+- The total quantity sold for each product during the day, or
+- Each individual customer transaction?
+
+**MVP recommendation:** Use the daily quantity sheet you described. It is simpler and faster for sellers.
+
+### B. Stock handling
+
+Should stock decrease:
+
+- Immediately when the seller enters a quantity, or
+- Only after the daily report is submitted?
+
+**MVP recommendation:** Reduce stock when the report is submitted. Draft quantities should not permanently affect inventory.
+
+### C. Multiple devices per shop
+
+Will each shop have one dedicated sales device, or can multiple sellers use different devices simultaneously?
+
+**MVP recommendation:** Start with one primary device per shop. Support multiple devices after synchronization and stock-conflict handling have been tested.
+
+### D. Payment tracking
+
+Should the seller record how much was received through:
+
+- Cash.
+- M-Pesa.
+- Card.
+- Credit.
+
+**MVP recommendation:** Include payment method totals if the business needs daily cash reconciliation. Otherwise, defer this feature.
+
+### E. Stock receiving
+
+Should the manager only adjust stock manually, or should the application include a dedicated stock-receiving workflow?
+
+**MVP recommendation:** Include a simple stock-receiving form in the first version. This is safer than using unexplained stock adjustments for every delivery.
+
+### F. Business expenses
+
+Should the manager record expenses such as rent, transport and salaries?
+
+**MVP recommendation:** Defer this feature. The first version should focus on revenue, inventory and gross profit.
+
+---
+
+## 21. Final Product Vision
+
+ShopTrack should feel like a digital replacement for the business's existing manual sales book, not a complicated accounting application.
+
+The seller should be able to open the application, enter quantities, review totals and close the day with minimal effort.
+
+The manager should be able to open the dashboard from home and immediately understand:
+
+- How much each shop sold.
+- How much gross profit was generated.
+- Which products are running low.
+- How much stock remains.
+- Which shops have submitted their daily reports.
+- Whether any shop has unsynchronized data.
+
+The system should prioritize **simplicity for sellers, accuracy for the manager, and reliability when internet connectivity is poor.**

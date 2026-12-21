@@ -1,0 +1,6 @@
+{
+  "name": "ShopTrack",
+  "description": "Multi-shop retail inventory and daily sales management system with offline-first PWA sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
